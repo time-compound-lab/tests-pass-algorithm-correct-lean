@@ -78,4 +78,15 @@ theorem pick_best (xs : List (ℕ × ℕ))
           obtain ⟨rfl, rfl⟩ := hr
           exact absurd hf.1 ht
 
+-- 12.6 選んだ予約は、もとの予約表からの抜き出し
+theorem pick_sublist (t : ℕ) (xs : List (ℕ × ℕ)) :
+    (pick t xs).Sublist xs := by
+  induction xs generalizing t with
+  | nil => simp [pick]
+  | cons x xs ih =>
+    unfold pick
+    split_ifs
+    · exact (ih x.2).cons_cons x
+    · exact (ih t).cons x
+
 end Ch12

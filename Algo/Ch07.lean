@@ -19,7 +19,7 @@ def run : DTree n → (Fin n → ℕ) → Equiv.Perm (Fin n)
   | node i j t f, a =>
     if a i < a j then t.run a else f.run a
 
--- 比較の回数（いちばん長い道）
+-- いちばん長い道の長さ（比較の回数は、これ以下）
 def depth : DTree n → ℕ
   | leaf _ => 0
   | node _ _ t f => max t.depth f.depth + 1
