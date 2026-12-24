@@ -60,17 +60,17 @@ theorem pick_best (xs : List (ℕ × ℕ))
           add_le_add_iff_right]
         rcases List.sublist_cons_iff.mp hc with
           hc | ⟨r, hr, hc⟩
-        · -- c の先頭 y は x より後ろ：x と取り替える
+        · -- y は x より後ろ：替える
           have hy : x.2 ≤ y.2 :=
             hx y (hc.subset (by simp))
           exact ih hs x.2 c
             ((c.sublist_cons_self y).trans hc)
             (Fits.mono hy hf.2)
-        · -- c の先頭が x そのもの
+        · -- y は x そのもの
           simp only [List.cons.injEq] at hr
           obtain ⟨rfl, rfl⟩ := hr
           exact ih hs y.2 c hc hf.2
-      · -- 貪欲法は x を取らない（始まりが早すぎる）
+      · -- 貪欲法は x を取らない
         rcases List.sublist_cons_iff.mp hc with
           hc | ⟨r, hr, hc⟩
         · exact ih hs t (y :: c) hc hf
